@@ -3351,7 +3351,10 @@ body[data-not-sent] > #vis-container ~ #not-sent {
 .mobonly{display:none!important}
 .ctl .clr{height:32px;min-width:32px}
 @media (max-width:600px){
-.diagrow{flex-direction:column;align-items:center}.diagrow>svg{flex:none!important}.diagrow>svg:first-child,#tibsvg{width:100%}#hipsvg{width:50%;order:0}
+.diagrow{flex-direction:column;align-items:center}.diagrow>svg{flex:none!important}.diagrow>svg:first-child,#tibsvg{width:100%}#hipsvg{width:50%}
+#mainsvg{order:1}#ctlFem{order:2}#tibsvg{order:3}#ctlTib{order:4}#hipsvg{order:5!important}#ctlAc{order:6}
+#ctlFem,#ctlTib,#ctlAc{align-self:stretch;width:100%;margin:0 0 18px}
+#sideRow{position:sticky;top:0;z-index:5;background:var(--surface-1);padding:8px 0;margin:0 0 4px!important;border-bottom:0.5px solid var(--border)}
 .mobonly{display:flex!important}#tibsvg.mobonly{display:block!important}
 .ctl{flex-wrap:wrap;gap:2px 10px;margin-top:10px}.ctl label{flex:0 0 100%;min-width:0}
 .ctl input[type=range]{min-width:0;margin:14px 0!important}
@@ -3464,16 +3467,16 @@ section[hidden]{display:none!important}
 <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--text-secondary);margin:4px 0 12px">
 <span><i class="sw" style="border-color:#D85A30"></i>Proximal axis</span><span><i class="sw" style="border-color:#1D9E75"></i>Distal axis</span><span><i class="sw" style="border-color:#1D9E75;border-top-style:dashed"></i>Distal axis moved to centre</span><span><i class="sw" style="border-color:#7F77DD"></i>Acetabular rim line</span>
 </div>
-<div style="display:flex;gap:8px;align-items:center;margin-bottom:4px;font-size:13px;color:var(--text-secondary)">Editing<button id="bR">Right</button><button id="bL">Left</button></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(max(300px,calc(50% - 10px)),1fr));gap:0 20px">
-<div class="acrow">
+<div id="sideRow" style="display:flex;gap:8px;align-items:center;margin-bottom:4px;font-size:13px;color:var(--text-secondary)">Editing<button id="bR">Right</button><button id="bL">Left</button></div>
+<div id="ctlGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(max(300px,calc(50% - 10px)),1fr));gap:0 20px">
+<div class="acrow" id="ctlAc">
 <div class="ctl"><label for="v">Acetabular version</label><input type="range" id="v" min="-30" max="50" step="1" style="flex:1"><input type="text" id="vn" class="val" readonly tabindex="-1" placeholder="—" aria-label="Acetabular version angle"><button type="button" id="vx" class="clr" aria-label="Clear acetabular version" title="Clear">×</button></div><div class="fe" id="ve"></div>
 </div>
-<div>
+<div id="ctlFem">
 <div class="ctl"><label for="p">Femoral neck axis</label><input type="range" id="p" min="-30" max="60" step="1" style="flex:1"><input type="text" id="pn" class="val" readonly tabindex="-1" aria-label="Femoral neck axis angle"></div><div class="fe" id="pe"></div>
 <div class="ctl"><label for="d">Posterior condyles</label><input type="range" id="d" min="-30" max="30" step="1" style="flex:1"><input type="text" id="dn" class="val" readonly tabindex="-1" aria-label="Posterior condylar axis angle"></div><div class="fe" id="de"></div><div class="res" id="rf" aria-live="polite"></div>
 </div>
-<div>
+<div id="ctlTib">
 <div class="ctl"><label for="t">Proximal tibia</label><input type="range" id="t" min="-30" max="30" step="1" style="flex:1"><input type="text" id="tn" class="val" readonly tabindex="-1" aria-label="Proximal tibial axis angle"></div><div class="fe" id="te"></div>
 <div class="ctl"><label for="a">Bimalleolar axis</label><input type="range" id="a" min="-30" max="70" step="1" style="flex:1"><input type="text" id="an" class="val" readonly tabindex="-1" aria-label="Bimalleolar axis angle"></div><div class="fe" id="ae"></div><div class="res" id="rt" aria-live="polite"></div>
 </div>
@@ -3634,7 +3637,7 @@ section[hidden]{display:none!important}
 
 <p style="margin:24px 0 0;padding-top:12px;border-top:0.5px solid var(--border);font-size:12px;line-height:1.6;color:var(--text-secondary)"><strong>Advisory only.</strong> This tool helps with calculation and report wording. It is not a medical device and has not been validated for clinical use. All measurements, classifications and report text must be checked by the reporting clinician, who remains responsible for the final report.</p>
 <p style="margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--text-secondary)"><strong>Age groups.</strong> The ages for skeletal maturity are a convention (14 years in females, 16 in males). Where the appearance of the growth plates on the scan is not consistent with the patient's age group, select the group that corresponds to the imaging appearance.</p>
-<p style="margin:6px 0 0;font-size:12px;color:var(--text-muted)">Version 3.1 · 29 November 2026</p>
+<p style="margin:6px 0 0;font-size:12px;color:var(--text-muted)">Version 3.2 · 29 November 2026</p>
 <script>
 const AGES={'u4':{lab:'under 4 years',lo:0,hi:32,flo:30,fhi:40},'4-9':{lab:'age 4–9 years',lo:15,hi:38,flo:20,fhi:35},'10+':{lab:'females 10–13 years / males 10–15 years',lo:18,hi:40,flo:15,fhi:25,alo:8,ahi:20},'mat':{lab:'females 14+ years / males 16+ years, skeletally mature',lo:18,hi:42,flo:10,fhi:25,alo:10,ahi:25}};
 const lvl=(v,lo,hi,k=10)=>v>hi+2*k?'Severely increased':v>hi+k?'Moderately increased':v>hi?'Mildly increased':v<lo-2*k?'Severely decreased':v<lo-k?'Moderately decreased':v<lo?'Mildly decreased':'Normal';
@@ -3771,6 +3774,8 @@ $('extab').innerHTML='<tr><th style="width:26%">Result</th><th>Right</th><th>Lef
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{['calc','how','ref'].forEach(t=>{const on=b.dataset.t===t;$('pg-'+t).hidden=!on;$('tab-'+t).setAttribute('aria-selected',on?'true':'false')})}));
 const copyRep=m=>async()=>{const ta=$('rep');try{await navigator.clipboard.writeText(ta.value)}catch(e){ta.select();document.execCommand('copy')}$(m).textContent='Copied';setTimeout(()=>$(m).textContent='',1500)};
 $('cp').onclick=copyRep('cpm');$('cp2').onclick=copyRep('cpm2');
-{const MQ=matchMedia('(max-width:600px)'),lay=()=>{const m=MQ.matches;$('mainsvg').setAttribute('viewBox',m?'0 0 340 340':'0 0 680 340');buildEx(m)};MQ.addEventListener('change',lay);lay();}
+{const MQ=matchMedia('(max-width:600px)'),lay=()=>{const m=MQ.matches;$('mainsvg').setAttribute('viewBox',m?'0 0 340 340':'0 0 680 340');buildEx(m);
+const row=document.querySelector('.diagrow'),g=$('ctlGrid'),sr=$('sideRow');
+if(m){row.append($('ctlFem'),$('ctlTib'),$('ctlAc'));$('sd').before(sr)}else{g.append($('ctlAc'),$('ctlFem'),$('ctlTib'));g.before(sr)}};MQ.addEventListener('change',lay);lay();}
 draw();
 </script></div></body></html>

@@ -3348,7 +3348,20 @@ body[data-not-sent] > #vis-container ~ #not-sent {
 #hipsvg{order:-1}
 .acrow{grid-column:1/-1}
 .acrow .ctl{max-width:560px}
-@media (max-width:600px){.diagrow{flex-direction:column;align-items:center}.diagrow>svg{flex:none!important}.diagrow>svg:first-child{width:100%}#hipsvg{width:62%;order:0}}
+.mobonly{display:none!important}
+.ctl .clr{height:32px;min-width:32px}
+@media (max-width:600px){
+.diagrow{flex-direction:column;align-items:center}.diagrow>svg{flex:none!important}.diagrow>svg:first-child,#tibsvg{width:100%}#hipsvg{width:50%;order:0}
+.mobonly{display:flex!important}#tibsvg.mobonly{display:block!important}
+.ctl{flex-wrap:wrap;gap:2px 10px;margin-top:10px}.ctl label{flex:0 0 100%;min-width:0}
+.ctl input[type=range]{min-width:0;margin:14px 0!important}
+.ctl input[type=range]::-webkit-slider-thumb{width:26px;height:26px}
+.ctl input[type=range]::-moz-range-thumb{width:26px;height:26px}
+.ctl .clr{height:36px;min-width:36px;font-size:18px}
+.fe,.res{margin-left:0}
+#rep{height:360px!important}
+.doc table{font-size:12px!important}.doc th,.doc td{padding:6px!important}
+}
 .fe{font-size:12px;color:var(--text-danger);min-height:16px;margin-left:128px}
 .sw{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
 .set label{display:block;font-size:12px;color:var(--text-secondary);margin-bottom:4px}
@@ -3385,7 +3398,7 @@ section[hidden]{display:none!important}
 <div class="tabs" role="tablist"><button role="tab" id="tab-calc" aria-selected="true" data-t="calc">Calculator</button><button role="tab" id="tab-how" aria-selected="false" data-t="how">How to measure</button><button role="tab" id="tab-ref" aria-selected="false" data-t="ref">References</button></div>
 <section id="pg-calc" role="tabpanel" aria-labelledby="tab-calc">
 <div id="sd" style="text-align:center;font-size:18px;font-weight:500;letter-spacing:.08em;color:var(--text-primary);margin:0 0 2px">RIGHT</div>
-<div class="diagrow"><svg width="100%" viewBox="0 0 680 340" role="img" style="flex:680 1 0"><title>Superimposed axial views</title><desc>Femoral neck over condyles and proximal tibia over malleoli for the selected side, with small coronal guides showing the axial slice levels.</desc>
+<div class="diagrow"><svg id="mainsvg" width="100%" viewBox="0 0 680 340" role="img" style="flex:680 1 0"><title>Superimposed axial views</title><desc>Femoral neck over condyles and proximal tibia over malleoli for the selected side, with small coronal guides showing the axial slice levels.</desc><g id="diagAll">
 <text class="th" x="170" y="28" text-anchor="middle" id="ft">Femur</text>
 <text class="th" x="510" y="28" text-anchor="middle" id="tt">Tibia</text>
 <g id="cf" transform="translate(255,4) scale(1,1) translate(-23,0)"><title>Coronal femur: axial slice levels for the femoral neck and posterior condyles</title>
@@ -3422,7 +3435,9 @@ section[hidden]{display:none!important}
 <text class="ts" x="44" y="325" id="fl">Lateral</text><text class="ts" x="296" y="325" text-anchor="end" id="fm">Medial</text>
 <text class="ts" x="384" y="325" id="tl">Lateral</text><text class="ts" x="636" y="325" text-anchor="end" id="tm">Medial</text>
 </g>
+</g>
 </svg>
+<svg id="tibsvg" class="mobonly" width="100%" viewBox="340 0 340 340" aria-hidden="true" focusable="false"><use href="#diagAll"/></svg>
 <svg id="hipsvg" width="100%" viewBox="0 0 240 340" role="img" style="flex:240 1 0"><title>Acetabular version</title><desc>Axial view of the acetabulum around the femoral head for the selected side. The rim line joins the anterior and posterior acetabular rims and is measured against the dashed sagittal line.</desc>
 <text class="th" x="120" y="28" text-anchor="middle">Acetabulum</text>
 <text class="ts" x="120" y="50" text-anchor="middle">Anterior</text>
@@ -3473,6 +3488,7 @@ section[hidden]{display:none!important}
 </div>
 <div id="err" style="font-size:13px;color:var(--text-danger);min-height:18px"></div>
 <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">The age group sets the femoral, tibial and acetabular normal ranges. Femoral and tibial values outside a range are graded as mildly (up to 10°), moderately (10°–20°) or severely (more than 20°) increased or decreased. Acetabular values use 5° steps and are classified from 10 years. Sources are listed under References. Acetabular version is optional: set it with its slider for each side, or clear it with ×.</div>
+<div class="mobonly" style="align-items:center;gap:10px;margin:0 0 8px"><button id="cp2"><i class="ti ti-copy" aria-hidden="true"></i> Copy report</button><span id="cpm2" style="font-size:13px;color:var(--text-success)"></span></div>
 <textarea id="rep" readonly aria-label="Generated report" style="width:100%;height:640px;font-family:var(--font-mono);font-size:12px;line-height:1.55;box-sizing:border-box"></textarea>
 <div style="display:flex;align-items:center;gap:10px;margin-top:8px"><button id="cp"><i class="ti ti-copy" aria-hidden="true"></i> Copy report</button><span id="cpm" style="font-size:13px;color:var(--text-success)"></span></div>
 </section>
@@ -3543,8 +3559,8 @@ section[hidden]{display:none!important}
 <tr><th style="width:36%">Age group</th><th>Femoral anteversion</th><th>Tibial torsion (external)</th><th>Acetabular anteversion</th></tr>
 <tr><td>Under 4 years</td><td>30°–40°</td><td>0°–32°</td><td>Not classified</td></tr>
 <tr><td>4–9 years</td><td>20°–35°</td><td>15°–38°</td><td>Not classified</td></tr>
-<tr><td>Female 10–13 years / Male 10–15 years</td><td>15°–25°</td><td>18°–40°</td><td>8°–20°</td></tr>
-<tr><td>Female 14+ years / Male 16+ years (skeletally mature)</td><td>10°–25°</td><td>18°–42°</td><td>10°–25°</td></tr>
+<tr><td>F 10–13 / M 10–15 years</td><td>15°–25°</td><td>18°–40°</td><td>8°–20°</td></tr>
+<tr><td>F 14+ / M 16+ years (skeletally mature)</td><td>10°–25°</td><td>18°–42°</td><td>10°–25°</td></tr>
 </table>
 <p class="note">These ranges were agreed locally for CT using the Murphy method (femur) and the posterior tibial plateau to bimalleolar axis (tibia), guided by the published values below. They are not taken from a single published table.</p>
 <table>
@@ -3556,10 +3572,10 @@ section[hidden]{display:none!important}
 <p class="note">The grading steps are a convention, not a published grading. Retroversion (femur and acetabulum) and internal torsion (tibia) are reported by direction and angle without a grade. Under 4 years there are no CT or MRI reference data: the femoral range rests on older radiographic data and the tibial range on CT values at 4 years. The tibial upper limits for the two older groups sit only a few degrees above the published CT means, so mildly increased external torsion will be reported in a sizeable share of normal patients. Acetabular version is not classified under 10 years. Total leg rotation is reported as a value only, without a classification.</p>
 
 <h2>Acetabular ranges</h2>
-<p>The skeletally mature range of 10°–25° follows the commonly used threshold of less than 10° for acetabular retroversion (ref 14) and the adult CT values below (ref 13). The range for older children is lower because acetabular version increases until the triradiate cartilage closes (ref 12).</p>
+<p>The skeletally mature range of 10°–25° follows the threshold of less than 10° for acetabular retroversion that reviews attribute to ref 14 (its PubMed record has no abstract to confirm this) and the adult CT values below (ref 13). The range for older children is lower because acetabular version increases until the triradiate cartilage closes (ref 12).</p>
 <table>
 <tr><th style="width:30%">Group</th><th>Published CT values</th></tr>
-<tr><td>Children 9–18 years</td><td>Boys: 14° ± 4° with an open triradiate cartilage and 19° ± 4° once it has closed. Version increased with skeletal maturity in both sexes (ref 12).</td></tr>
+<tr><td>Children 9–18 years</td><td>At the centre of the femoral head: girls 15° ± 3° with an open triradiate cartilage and 19° ± 5° once it has closed; boys 14° ± 4° and 19° ± 4°. Version increased with skeletal maturity in both sexes (ref 12).</td></tr>
 <tr><td>Adults</td><td>Mean about 23°, with 90% of normal hips between about 14° and 31°, measured at the mid-femoral head. About 2.7° lower in men than in women (ref 13).</td></tr>
 </table>
 
@@ -3576,47 +3592,49 @@ section[hidden]{display:none!important}
 <p>Skeletal maturity is taken as 14 years in females and 16 years in males, the convention used for timing growth-plate surgery (ref 11). Femoral anteversion also differed between the sexes at 15 and 17 years in ref 2.</p>
 
 <h2>Side-to-side difference</h2>
-<p>The calculator flags a side-to-side difference of more than 15°. In 105 healthy adults the mean difference between sides was 6.0° ± 4.7° for the femur and 5.7° ± 4.8° for the tibia, and differences of more than 15° are regarded as true deformities (ref 8). An earlier CT study treated more than 9° in the femur and more than 15° in the tibia as abnormal (ref 9).</p>
+<p>The calculator flags a side-to-side difference of more than 15°. In 105 healthy adults the mean difference between sides was 6.0° ± 4.7° for the femur and 5.7° ± 4.8° for the tibia, and differences of more than 15° are regarded as true deformities (ref 8). An earlier CT study treated more than 9° in the femur and more than 15° in the tibia as abnormal (ref 9). In 355 adults, the 99th percentile of the side-to-side difference was 13° for the femur, 14.3° for the tibia and 15.6° for the whole leg (ref 10).</p>
 <p class="note">These studies are in adults. No side-to-side data for children were found.</p>
+
+<p class="note">All citations were checked against PubMed on 29 November 2026.</p>
 
 <h2>Measurement method</h2>
 <ol>
-<li>Murphy SB, Simon SR, Kijewski PK, Wilkinson RH, Griscom NT. Femoral anteversion. <em>J Bone Joint Surg Am</em>. 1987;69(8):1169–1176.</li>
+<li>Murphy SB, Simon SR, Kijewski PK, Wilkinson RH, Griscom NT. Femoral anteversion. <em>J Bone Joint Surg Am</em>. 1987;69(8):1169–1176. <a href="https://pubmed.ncbi.nlm.nih.gov/3667647/">PMID 3667647</a>.</li>
 </ol>
 
 <h2>Femoral and tibial torsion by age</h2>
 <ol start="2">
-<li>Carman L, Besier T, Stott NS, Choisne J. Sex differences in linear bone measurements occur following puberty but do not influence femoral or tibial torsion. <em>Sci Rep</em>. 2023;13:11733. <a href="https://doi.org/10.1038/s41598-023-38783-6">doi:10.1038/s41598-023-38783-6</a>. CT, 333 children aged 4–18 years: femoral anteversion 22.0° ± 9.2° at 4 years and 8.8° ± 8.6° at 18 years; tibial torsion 32.0° ± 10.1° to 41.1° ± 8.5°.</li>
-<li>Gaumétou E, Quijano S, Ilharreborde B, et al. EOS analysis of lower extremity segmental torsion in children and young adults. <em>Orthop Traumatol Surg Res</em>. 2014;100(1):147–151. <a href="https://doi.org/10.1016/j.otsr.2013.09.010">doi:10.1016/j.otsr.2013.09.010</a>. Femoral anteversion fell from 21.6° to 18° and tibial torsion rose from 26.8° to 34.7°, ages 6–30.</li>
-<li>Fabry G, MacEwen GD, Shands AR Jr. Torsion of the femur: a follow-up study in normal and abnormal conditions. <em>J Bone Joint Surg Am</em>. 1973;55(8):1726–1738.</li>
-<li>Staheli LT, Corbett M, Wyss C, King H. Lower-extremity rotational problems in children: normal values to guide management. <em>J Bone Joint Surg Am</em>. 1985;67(1):39–47.</li>
-<li>Litrenta J, Domb BG. Normative data on femoral version. <em>J Hip Preserv Surg</em>. 2018;5(4):410–424. <a href="https://doi.org/10.1093/jhps/hny048">doi:10.1093/jhps/hny048</a>. MRI in a symptomatic adult cohort; reports MRI values about 9° lower than CT.</li>
-<li>Kristiansen LP, Gunderson RB, Steen H, Reikerås O. The normal development of tibial torsion. <em>Skeletal Radiol</em>. 2001;30(9):519–522. <a href="https://doi.org/10.1007/s002560100388">doi:10.1007/s002560100388</a>. CT, 78 people aged 3–51 years.</li>
+<li>Carman L, Besier T, Stott NS, Choisne J. Sex differences in linear bone measurements occur following puberty but do not influence femoral or tibial torsion. <em>Sci Rep</em>. 2023;13:11733. <a href="https://doi.org/10.1038/s41598-023-38783-6">doi:10.1038/s41598-023-38783-6</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/37474546/">PMID 37474546</a>. CT, 333 children aged 4–18 years: femoral anteversion 22.0° ± 9.2° at 4 years and 8.8° ± 8.6° at 18 years; tibial torsion 32.0° ± 10.1° to 41.1° ± 8.5°.</li>
+<li>Gaumétou E, Quijano S, Ilharreborde B, et al. EOS analysis of lower extremity segmental torsion in children and young adults. <em>Orthop Traumatol Surg Res</em>. 2014;100(1):147–151. <a href="https://doi.org/10.1016/j.otsr.2013.09.010">doi:10.1016/j.otsr.2013.09.010</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/24439563/">PMID 24439563</a>. Femoral anteversion fell from 21.6° to 18° and tibial torsion rose from 26.8° to 34.7°, ages 6–30.</li>
+<li>Fabry G, MacEwen GD, Shands AR Jr. Torsion of the femur: a follow-up study in normal and abnormal conditions. <em>J Bone Joint Surg Am</em>. 1973;55(8):1726–1738. <a href="https://pubmed.ncbi.nlm.nih.gov/4804993/">PMID 4804993</a>.</li>
+<li>Staheli LT, Corbett M, Wyss C, King H. Lower-extremity rotational problems in children: normal values to guide management. <em>J Bone Joint Surg Am</em>. 1985;67(1):39–47. <a href="https://pubmed.ncbi.nlm.nih.gov/3968103/">PMID 3968103</a>.</li>
+<li>Litrenta JM, Domb BG. Normative data on femoral version. <em>J Hip Preserv Surg</em>. 2018;5(4):410–424. <a href="https://doi.org/10.1093/jhps/hny048">doi:10.1093/jhps/hny048</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/30647933/">PMID 30647933</a>. MRI in 1,449 symptomatic hips (hip arthroscopy patients aged 12–75); reports MRI values about 9° lower than CT.</li>
+<li>Kristiansen LP, Gunderson RB, Steen H, Reikerås O. The normal development of tibial torsion. <em>Skeletal Radiol</em>. 2001;30(9):519–522. <a href="https://doi.org/10.1007/s002560100388">doi:10.1007/s002560100388</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/11587520/">PMID 11587520</a>. CT, 78 people aged 3–51 years. Note: torsion was measured from the posterior <em>femoral</em> condyles to the malleoli, so it includes knee rotation, unlike the tibial condyle method used here.</li>
 </ol>
 
 <h2>Side-to-side difference studies</h2>
 <ol start="8">
-<li>Ries C, Boese CK, Ott N, Doerner J, Müller LP, Hackl M. Intra-individual variance of bilateral femoro-tibial leg rotation: a CT study of 105 healthy subjects. <em>Knee Surg Sports Traumatol Arthrosc</em>. 2021;29(4):1106–1113. <a href="https://doi.org/10.1007/s00167-020-06101-6">doi:10.1007/s00167-020-06101-6</a>.</li>
-<li>Waidelich HA, Strecker W, Schneider E. Computed tomographic torsion-angle and length measurement of the lower extremity: the methods, normal values and radiation load [in German]. <em>Rofo</em>. 1992;157(3):245–251. Cited by ref 8.</li>
-<li>Strecker W, Keppler P, Gebhard F, Kinzl L. Length and torsion of the lower limb. <em>J Bone Joint Surg Br</em>. 1997;79(6):1019–1023. <a href="https://doi.org/10.1302/0301-620X.79B6.0791019">doi:10.1302/0301-620X.79B6.0791019</a>. Median difference between sides 4° (femur) and 4.5° (tibia), as reported by ref 8.</li>
+<li>Ries C, Boese CK, Ott N, Doerner J, Müller LP, Hackl M. Intra-individual variance of bilateral femoro-tibial leg rotation: a CT study of 105 healthy subjects. <em>Knee Surg Sports Traumatol Arthrosc</em>. 2021;29(4):1106–1113. <a href="https://doi.org/10.1007/s00167-020-06101-6">doi:10.1007/s00167-020-06101-6</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/32556434/">PMID 32556434</a>.</li>
+<li>Waidelich HA, Strecker W, Schneider E. Computed tomographic torsion-angle and length measurement of the lower extremity: the methods, normal values and radiation load [in German]. <em>Rofo</em>. 1992;157(3):245–251. <a href="https://doi.org/10.1055/s-2008-1033007">doi:10.1055/s-2008-1033007</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/1391819/">PMID 1391819</a>. Side-to-side difference in normal limbs 4.3° ± 2.3° (femur) and 6.1° ± 4.5° (tibia).</li>
+<li>Strecker W, Keppler P, Gebhard F, Kinzl L. Length and torsion of the lower limb. <em>J Bone Joint Surg Br</em>. 1997;79(6):1019–1023. <a href="https://doi.org/10.1302/0301-620x.79b6.7701">doi:10.1302/0301-620x.79b6.7701</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/9393924/">PMID 9393924</a>. CT, 355 adults: 99th percentile of the side-to-side difference 13° (femur), 14.3° (tibia) and 15.6° (whole leg).</li>
 </ol>
 
 <h2>Age of skeletal maturity</h2>
 <ol start="11">
-<li>Menelaus MB. Correction of leg length discrepancy by epiphysial arrest. <em>J Bone Joint Surg Br</em>. 1966;48(2):336–339.</li>
+<li>Menelaus MB. Correction of leg length discrepancy by epiphysial arrest. <em>J Bone Joint Surg Br</em>. 1966;48(2):336–339. <a href="https://pubmed.ncbi.nlm.nih.gov/5937598/">PMID 5937598</a>.</li>
 </ol>
 
 <h2>Acetabular version</h2>
 <ol start="12">
-<li>Hingsammer AM, Bixby S, Zurakowski D, Yen YM, Kim YJ. How do acetabular version and femoral head coverage change with skeletal maturity? <em>Clin Orthop Relat Res</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/25344405/">PMID 25344405</a>. CT, 100 children aged 9–18 years.</li>
-<li>Stem ES, O'Connor MI, Kransdorf MJ, Crook J. Computed tomography analysis of acetabular anteversion and abduction. <em>Skeletal Radiol</em>. 2006;35:385–389. <a href="https://doi.org/10.1007/s00256-006-0086-4">doi:10.1007/s00256-006-0086-4</a>.</li>
-<li>Tönnis D, Heinecke A. Acetabular and femoral anteversion: relationship with osteoarthritis of the hip. <em>J Bone Joint Surg Am</em>. 1999;81(12):1747–1770.</li>
+<li>Hingsammer AM, Bixby S, Zurakowski D, Yen YM, Kim YJ. How do acetabular version and femoral head coverage change with skeletal maturity? <em>Clin Orthop Relat Res</em>. 2015;473(4):1224–1233. <a href="https://doi.org/10.1007/s11999-014-4014-y">doi:10.1007/s11999-014-4014-y</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/25344405/">PMID 25344405</a>. CT, 100 children aged 9–18 years.</li>
+<li>Stem ES, O'Connor MI, Kransdorf MJ, Crook J. Computed tomography analysis of acetabular anteversion and abduction. <em>Skeletal Radiol</em>. 2006;35(6):385–389. <a href="https://doi.org/10.1007/s00256-006-0086-4">doi:10.1007/s00256-006-0086-4</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/16570170/">PMID 16570170</a>. CT, 100 adults aged 18–88.</li>
+<li>Tönnis D, Heinecke A. Acetabular and femoral anteversion: relationship with osteoarthritis of the hip. <em>J Bone Joint Surg Am</em>. 1999;81(12):1747–1770. <a href="https://doi.org/10.2106/00004623-199912000-00014">doi:10.2106/00004623-199912000-00014</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/10608388/">PMID 10608388</a>.</li>
 </ol>
 </div></section>
 
 <p style="margin:24px 0 0;padding-top:12px;border-top:0.5px solid var(--border);font-size:12px;line-height:1.6;color:var(--text-secondary)"><strong>Advisory only.</strong> This tool helps with calculation and report wording. It is not a medical device and has not been validated for clinical use. All measurements, classifications and report text must be checked by the reporting clinician, who remains responsible for the final report.</p>
 <p style="margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--text-secondary)"><strong>Age groups.</strong> The ages for skeletal maturity are a convention (14 years in females, 16 in males). Where the appearance of the growth plates on the scan is not consistent with the patient's age group, select the group that corresponds to the imaging appearance.</p>
-<p style="margin:6px 0 0;font-size:12px;color:var(--text-muted)">Version 2.9 · 29 November 2026</p>
+<p style="margin:6px 0 0;font-size:12px;color:var(--text-muted)">Version 3.1 · 29 November 2026</p>
 <script>
 const AGES={'u4':{lab:'under 4 years',lo:0,hi:32,flo:30,fhi:40},'4-9':{lab:'age 4–9 years',lo:15,hi:38,flo:20,fhi:35},'10+':{lab:'females 10–13 years / males 10–15 years',lo:18,hi:40,flo:15,fhi:25,alo:8,ahi:20},'mat':{lab:'females 14+ years / males 16+ years, skeletally mature',lo:18,hi:42,flo:10,fhi:25,alo:10,ahi:25}};
 const lvl=(v,lo,hi,k=10)=>v>hi+2*k?'Severely increased':v>hi+k?'Moderately increased':v>hi?'Mildly increased':v<lo-2*k?'Severely decreased':v<lo-k?'Moderately decreased':v<lo?'Mildly decreased':'Normal';
@@ -3737,8 +3755,8 @@ const LV=[
 {k:'t',ti:'3. Proximal tibial axis',c:CO,s:.55,dy:-36,dots:[],body:'<path class="exb" d="M-85,0 Q-90,-35 -40,-45 Q0,-50 40,-45 Q90,-35 85,0 Q80,32 40,36 Q15,37 8,24 L-8,24 Q-15,37 -40,36 Q-80,32 -85,0Z"/>'},
 {k:'a',ti:'4. Bimalleolar axis',c:GR,s:.6,dy:0,dots:[54,-60],body:'<path class="exb" d="M-36,-20 Q-30,-38 0,-38 Q44,-38 56,-22 Q63,-10 63,0 Q63,10 56,22 Q42,34 -4,32 Q-30,30 -38,14 Q-30,0 -36,-20Z"/><ellipse class="exb" cx="-60" cy="0" rx="15" ry="18"/>'}];
 const W=330,H=186,lab='style="paint-order:stroke;stroke:var(--surface-1);stroke-width:3px"';
-let h='';
-LV.forEach((L,i)=>{const px=(i%2)*350,py=Math.floor(i/2)*206;
+window.buildEx=function(one){let h='';const cols=one?1:2;
+LV.forEach((L,i)=>{const px=(i%cols)*350,py=Math.floor(i/cols)*206;
 h+=`<rect x="${px+.5}" y="${py+.5}" width="${W-1}" height="${H-1}" rx="8" fill="none" stroke="var(--border-strong)" stroke-width="0.5"/><text class="th" x="${px+14}" y="${py+24}">${L.ti}</text>`;
 [['R',88,1,'Right'],['L',242,-1,'Left']].forEach(([sd,ox,m,nm])=>{const a=EX[sd][L.k],cx=px+ox,cy=py+104,rad=a*Math.PI/180;
 h+=`<line x1="${cx-70}" y1="${cy}" x2="${cx+70}" y2="${cy}" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="4 4"/>`;
@@ -3746,11 +3764,13 @@ h+=`<g transform="translate(${cx},${cy}) scale(${m},1)"><g transform="rotate(${-
 if(L.k==='p'&&sd==='R'){const hx=cx+m*45*Math.cos(rad),hy=cy-45*Math.sin(rad),bx=cx-m*27.5*Math.cos(rad),by=cy+27.5*Math.sin(rad);
 h+=`<text class="ts" ${lab} x="${hx.toFixed(1)}" y="${(hy-27).toFixed(1)}" text-anchor="middle">Head centre</text><text class="ts" ${lab} x="${bx.toFixed(1)}" y="${(by+32).toFixed(1)}" text-anchor="middle">Base of neck</text>`}
 h+=`<text class="ts" x="${cx}" y="${py+H-14}" text-anchor="middle">${nm}: <tspan style="fill:${L.c};font-weight:500">${a===0?'0°':Math.abs(a)+'° '+(a>0?'external':'internal')}</tspan></text>`})});
-$('exsvg').innerHTML+=h;
+const ex=$('exsvg');ex.querySelectorAll('.exg').forEach(g=>g.remove());ex.insertAdjacentHTML('beforeend','<g class="exg">'+h+'</g>');ex.setAttribute('viewBox',one?'0 0 330 818':'0 0 680 392');};
 const n=v=>v<0?'(−'+(-v)+'°)':v+'°',row=(nm,f,txt)=>`<tr><td>${nm}</td>${['R','L'].map(s=>{const e=EX[s],[x,y,v]=f(e);return `<td>${n(x)} − ${n(y)} = ${txt(v)}</td>`}).join('')}</tr>`;
 $('extab').innerHTML='<tr><th style="width:26%">Result</th><th>Right</th><th>Left</th></tr>'+row('Femoral anteversion',e=>[e.p,e.d,e.p-e.d],fvT)+row('Tibial torsion',e=>[e.a,e.t,e.a-e.t],ttT)+row('Total leg rotation',e=>[e.a,e.p,e.a-e.p],ttT);
 })();
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{['calc','how','ref'].forEach(t=>{const on=b.dataset.t===t;$('pg-'+t).hidden=!on;$('tab-'+t).setAttribute('aria-selected',on?'true':'false')})}));
-$('cp').onclick=async()=>{const ta=$('rep');try{await navigator.clipboard.writeText(ta.value)}catch(e){ta.select();document.execCommand('copy')}$('cpm').textContent='Copied';setTimeout(()=>$('cpm').textContent='',1500)};
+const copyRep=m=>async()=>{const ta=$('rep');try{await navigator.clipboard.writeText(ta.value)}catch(e){ta.select();document.execCommand('copy')}$(m).textContent='Copied';setTimeout(()=>$(m).textContent='',1500)};
+$('cp').onclick=copyRep('cpm');$('cp2').onclick=copyRep('cpm2');
+{const MQ=matchMedia('(max-width:600px)'),lay=()=>{const m=MQ.matches;$('mainsvg').setAttribute('viewBox',m?'0 0 340 340':'0 0 680 340');buildEx(m)};MQ.addEventListener('change',lay);lay();}
 draw();
 </script></div></body></html>

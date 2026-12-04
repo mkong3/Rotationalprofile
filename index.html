@@ -3337,7 +3337,6 @@ body[data-not-sent] > #vis-container ~ #not-sent {
 .ctl label{min-width:118px}
 .ctl input[type=text]{width:84px!important;min-width:0;flex:0 0 84px!important;text-align:right}
 .ctl input[type=range]{flex:1 1 auto!important;width:auto!important;min-width:80px}
-.ctl input[type=range].unset{opacity:.35}
 .fe:empty{min-height:6px}
 .res{font-size:13px;color:var(--text-secondary);margin:2px 0 10px 128px}
 .res b{color:var(--text-primary);font-weight:500}
@@ -3362,7 +3361,7 @@ body[data-not-sent] > #vis-container ~ #not-sent {
 .ctl input[type=range]::-moz-range-thumb{width:26px;height:26px}
 .ctl .clr{height:36px;min-width:36px;font-size:18px}
 .fe,.res{margin-left:0}
-#rep{height:360px!important}
+#rep,#qrep{height:360px!important}
 .doc table{font-size:12px!important}.doc th,.doc td{padding:6px!important}
 }
 .fe{font-size:12px;color:var(--text-danger);min-height:16px;margin-left:128px}
@@ -3398,8 +3397,9 @@ section[hidden]{display:none!important}
 .exd{stroke-dasharray:3 3;fill-opacity:.08}
 </style>
 <h1 style="font-size:22px;font-weight:500;margin:0 0 8px;color:var(--text-primary)">Rotational alignment calculator</h1>
-<div class="tabs" role="tablist"><button role="tab" id="tab-calc" aria-selected="true" data-t="calc">Calculator</button><button role="tab" id="tab-how" aria-selected="false" data-t="how">How to measure</button><button role="tab" id="tab-ref" aria-selected="false" data-t="ref">References</button></div>
+<div class="tabs" role="tablist"><button role="tab" id="tab-calc" aria-selected="true" data-t="calc">Calculator</button><button role="tab" id="tab-quick" aria-selected="false" data-t="quick">Direct entry</button><button role="tab" id="tab-how" aria-selected="false" data-t="how">How to measure</button><button role="tab" id="tab-ref" aria-selected="false" data-t="ref">References</button></div>
 <section id="pg-calc" role="tabpanel" aria-labelledby="tab-calc">
+<p style="font-size:13px;line-height:1.6;color:var(--text-secondary);margin:0 0 10px">For conventional axial images in separate series, where the femoral neck axis cannot be measured directly against the posterior condylar axis (or the proximal tibial axis against the bimalleolar axis) on the same image. Measure each axis line against the horizontal, and the calculator combines them. If the axial stack is aligned within one series so that you can measure femoral version and tibial torsion directly, use the <strong>Direct entry</strong> tab.</p>
 <div id="sd" style="text-align:center;font-size:18px;font-weight:500;letter-spacing:.08em;color:var(--text-primary);margin:0 0 2px">RIGHT</div>
 <div class="diagrow"><svg id="mainsvg" width="100%" viewBox="0 0 680 340" role="img" style="flex:680 1 0"><title>Superimposed axial views</title><desc>Femoral neck over condyles and proximal tibia over malleoli for the selected side, with small coronal guides showing the axial slice levels.</desc><g id="diagAll">
 <text class="th" x="170" y="28" text-anchor="middle" id="ft">Femur</text>
@@ -3440,10 +3440,10 @@ section[hidden]{display:none!important}
 </g>
 </svg>
 <svg id="tibsvg" class="mobonly" width="100%" viewBox="340 0 340 340" aria-hidden="true" focusable="false"><use href="#diagAll"/></svg>
-<svg id="hipsvg" width="100%" viewBox="0 0 240 340" role="img" style="flex:240 1 0"><title>Acetabular version</title><desc>Axial view of the acetabulum around the femoral head for the selected side. The rim line joins the anterior and posterior acetabular rims and is measured against the dashed sagittal line.</desc>
+<svg id="hipsvg" width="100%" viewBox="0 0 240 340" role="img" style="flex:240 1 0"><title>Acetabular version</title><desc>Axial view of the acetabulum around the femoral head for the selected side. The rim line joins the anterior and posterior acetabular rims and is measured against the dashed axial reference line.</desc>
 <text class="th" x="120" y="28" text-anchor="middle">Acetabulum</text>
 <text class="ts" x="120" y="50" text-anchor="middle">Anterior</text>
-<text class="ts" x="120" y="80" text-anchor="middle">Sagittal</text>
+<text class="ts" x="120" y="80" text-anchor="middle">Axial</text>
 <g id="hipPanel" transform="translate(120,185)">
 <line x1="0" y1="-92" x2="0" y2="92" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="4 4"/>
 <circle cx="0" cy="0" r="26" fill="var(--text-muted)" fill-opacity=".15" stroke="var(--text-secondary)" stroke-width="1"/>
@@ -3489,13 +3489,42 @@ section[hidden]{display:none!important}
 <div><label for="asy">Asymmetry flag (°)</label><input type="number" id="asy" value="15" min="0"></div>
 </div>
 <div id="err" style="font-size:13px;color:var(--text-danger);min-height:18px"></div>
-<div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">The age group sets the femoral, tibial and acetabular normal ranges. Femoral and tibial values outside a range are graded as mildly (up to 10°), moderately (10°–20°) or severely (more than 20°) increased or decreased. Acetabular values use 5° steps and are classified from 10 years. Sources are listed under References. Acetabular version is optional: set it with its slider for each side, or clear it with ×.</div>
+<div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">The age group sets the femoral, tibial and acetabular normal ranges. Femoral values outside the range are graded as mildly (up to 10°), moderately (10°–20°) or severely (more than 20°) increased or decreased. Tibial values outside the range are reported as increased or decreased, without a grade. Acetabular values use 5° steps and are classified from 10 years. Sources are listed under References. Acetabular version is optional: set it with its slider for each side, or clear it with ×.</div>
 <div class="mobonly" style="align-items:center;gap:10px;margin:0 0 8px"><button id="cp2"><i class="ti ti-copy" aria-hidden="true"></i> Copy report</button><span id="cpm2" style="font-size:13px;color:var(--text-success)"></span></div>
 <textarea id="rep" readonly aria-label="Generated report" style="width:100%;height:640px;font-family:var(--font-mono);font-size:12px;line-height:1.55;box-sizing:border-box"></textarea>
 <div style="display:flex;align-items:center;gap:10px;margin-top:8px"><button id="cp"><i class="ti ti-copy" aria-hidden="true"></i> Copy report</button><span id="cpm" style="font-size:13px;color:var(--text-success)"></span></div>
 </section>
 
+<section id="pg-quick" role="tabpanel" aria-labelledby="tab-quick" hidden>
+<p style="font-size:13px;line-height:1.6;color:var(--text-secondary);margin:0 0 10px">For axial images aligned within the same series, so that femoral version and tibial torsion are measured directly, for example by superimposing the femoral neck and condylar slices in PACS. Set the values you measured. Femoral version: to the right for anteversion, to the left for retroversion. Tibial torsion: to the right for external, to the left for internal. Acetabular version is optional. Total leg rotation needs the individual axis angles, so it is not included in this report.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(max(300px,calc(50% - 10px)),1fr));gap:0 20px">
+<div>
+<h3 style="font-size:15px;font-weight:500;margin:6px 0 2px">Right</h3>
+<div class="ctl"><label for="qfR">Femoral version</label><input type="range" id="qfR" min="-30" max="70" step="1" style="flex:1"><input type="text" id="qfRn" class="val" readonly tabindex="-1" aria-label="Right femoral version"></div>
+<div class="ctl"><label for="qtR">Tibial torsion</label><input type="range" id="qtR" min="-30" max="70" step="1" style="flex:1"><input type="text" id="qtRn" class="val" readonly tabindex="-1" aria-label="Right tibial torsion"></div>
+<div class="ctl"><label for="qaR">Acetabular version</label><input type="range" id="qaR" min="-30" max="50" step="1" style="flex:1"><input type="text" id="qaRn" class="val" readonly tabindex="-1" placeholder="—" aria-label="Right acetabular version"><button type="button" id="qaRx" class="clr" aria-label="Clear Right acetabular version" title="Clear">×</button></div>
+</div>
+<div>
+<h3 style="font-size:15px;font-weight:500;margin:6px 0 2px">Left</h3>
+<div class="ctl"><label for="qfL">Femoral version</label><input type="range" id="qfL" min="-30" max="70" step="1" style="flex:1"><input type="text" id="qfLn" class="val" readonly tabindex="-1" aria-label="Left femoral version"></div>
+<div class="ctl"><label for="qtL">Tibial torsion</label><input type="range" id="qtL" min="-30" max="70" step="1" style="flex:1"><input type="text" id="qtLn" class="val" readonly tabindex="-1" aria-label="Left tibial torsion"></div>
+<div class="ctl"><label for="qaL">Acetabular version</label><input type="range" id="qaL" min="-30" max="50" step="1" style="flex:1"><input type="text" id="qaLn" class="val" readonly tabindex="-1" placeholder="—" aria-label="Left acetabular version"><button type="button" id="qaLx" class="clr" aria-label="Clear Left acetabular version" title="Clear">×</button></div>
+</div>
+</div>
+<div class="set" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 4px;padding-top:14px;border-top:0.5px solid var(--border)">
+<div class="agecell"><label for="qmod">Modality</label><select id="qmod"><option>CT</option><option>MRI</option></select>
+<label for="qage" style="margin-top:10px">Patient age group</label><select id="qage"><option value="">Select age group</option><option value="u4">Under 4 years</option><option value="4-9">4–9 years</option><option value="10+">Female 10–13 years / Male 10–15 years</option><option value="mat">Female 14+ years / Male 16+ years (skeletally mature)</option></select></div>
+<div><label for="qasy">Asymmetry flag (°)</label><input type="number" id="qasy" value="15" min="0"></div>
+</div>
+<div id="qerr" style="font-size:13px;color:var(--text-danger);min-height:18px"></div>
+<div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">Modality, age group and asymmetry flag are shared with the Calculator tab.</div>
+<div class="mobonly" style="align-items:center;gap:10px;margin:0 0 8px"><button id="qcp2"><i class="ti ti-copy" aria-hidden="true"></i> Copy report</button><span id="qcpm2" style="font-size:13px;color:var(--text-success)"></span></div>
+<textarea id="qrep" readonly aria-label="Generated report from direct entry" style="width:100%;height:520px;font-family:var(--font-mono);font-size:12px;line-height:1.55;box-sizing:border-box"></textarea>
+<div style="display:flex;align-items:center;gap:10px;margin-top:8px"><button id="qcp"><i class="ti ti-copy" aria-hidden="true"></i> Copy report</button><span id="qcpm" style="font-size:13px;color:var(--text-success)"></span></div>
+</section>
+
 <section id="pg-how" role="tabpanel" aria-labelledby="tab-how" hidden><div class="doc">
+<p class="note">If the axial stack is aligned within one series so that femoral version and tibial torsion can be measured directly, use the <strong>Direct entry</strong> tab. The steps below are for conventional axial images in separate series, where each axis line is measured against the horizontal in the Calculator tab.</p>
 <h2>1. Positioning and acquisition</h2>
 <ul>
 <li>Patient supine, legs extended, knees together if possible, feet in neutral and taped so nothing moves between levels.</li>
@@ -3541,9 +3570,9 @@ section[hidden]{display:none!important}
 <li>Draw a reference line joining the posterior margins of the two acetabula (or the two ischia). The sagittal plane is perpendicular to this line, which corrects for any rotation of the pelvis.</li>
 <li>On each side, draw a line joining the anterior and posterior acetabular rims.</li>
 <li>Acetabular version is the angle between that rim line and the sagittal plane. If the acetabulum opens forwards it is <strong>anteversion</strong>; if it opens backwards it is <strong>retroversion</strong>.</li>
-<li>Select <strong>Right</strong> or <strong>Left</strong>, then set it with the <strong>Acetabular version</strong> slider above the other sliders: to the right for anteversion, to the left for retroversion. The box beside it shows the value, for example <strong>18 ant</strong> or <strong>5 retro</strong>. The acetabulum diagram shows the rim line against the sagittal line, so a reversed direction is easy to spot. Use <strong>×</strong> to clear a side that wasn't measured.</li>
+<li>Select <strong>Right</strong> or <strong>Left</strong>, then set it with the <strong>Acetabular version</strong> slider above the other sliders: to the right for anteversion, to the left for retroversion. The box beside it shows the value, for example <strong>18 ant</strong> or <strong>5 retro</strong>. The acetabulum diagram shows the rim line against the dashed reference line, so a reversed direction is easy to spot. Use <strong>×</strong> to clear a side that wasn't measured.</li>
 </ol>
-<p class="note">From 10 years, acetabular version is graded against the age-group range in 5° steps: mildly (up to 5° outside the range), moderately (more than 5°, up to 10°) or severely (more than 10°) increased or decreased. The steps are smaller than for the femur and tibia because normal hips vary less. Under 10 years it is reported as a value only: the posterior rim is partly cartilage, so CT tends to read version too low.</p>
+<p class="note">From 10 years, acetabular version is graded against the age-group range in 5° steps: mildly (up to 5° outside the range), moderately (more than 5°, up to 10°) or severely (more than 10°) increased or decreased. The steps are smaller than for the femur because normal hips vary less. Under 10 years it is reported as a value only: the posterior rim is partly cartilage, so CT tends to read version too low.</p>
 <p class="note">This is central version, at the level of the femoral head centres. Early acetabular retroversion may only show higher up, near the acetabular roof, so a normal central value does not exclude it.</p>
 <p class="note">If a side is not measured, the report shows a blank to complete in CRIS, and the conclusion leaves the acetabulum out when both boxes are empty.</p>
 
@@ -3566,12 +3595,12 @@ section[hidden]{display:none!important}
 </table>
 <p class="note">These ranges were agreed locally for CT using the Murphy method (femur) and the posterior tibial plateau to bimalleolar axis (tibia), guided by the published values below. They are not taken from a single published table.</p>
 <table>
-<tr><th style="width:30%">Grade</th><th>Femur and tibia: distance outside the range</th><th>Acetabulum: distance outside the range</th></tr>
+<tr><th style="width:30%">Grade</th><th>Femur: distance outside the range</th><th>Acetabulum: distance outside the range</th></tr>
 <tr><td>Mildly increased / decreased</td><td>Up to and including 10°</td><td>Up to and including 5°</td></tr>
 <tr><td>Moderately increased / decreased</td><td>More than 10°, up to and including 20°</td><td>More than 5°, up to and including 10°</td></tr>
 <tr><td>Severely increased / decreased</td><td>More than 20°</td><td>More than 10°</td></tr>
 </table>
-<p class="note">The grading steps are a convention, not a published grading. Retroversion (femur and acetabulum) and internal torsion (tibia) are reported by direction and angle without a grade. Under 4 years there are no CT or MRI reference data: the femoral range rests on older radiographic data and the tibial range on CT values at 4 years. The tibial upper limits for the two older groups sit only a few degrees above the published CT means, so mildly increased external torsion will be reported in a sizeable share of normal patients. Acetabular version is not classified under 10 years. Total leg rotation is reported as a value only, without a classification.</p>
+<p class="note">The grading steps are a convention, not a published grading. Tibial torsion is not graded: a value outside the range is reported as increased or decreased with its angle, because published normal values and the thresholds used in clinical practice differ widely (see Clinical thresholds for tibial torsion below). Retroversion (femur and acetabulum) and internal torsion (tibia) are reported by direction and angle without a grade. Under 4 years there are no CT or MRI reference data: the femoral range rests on older radiographic data and the tibial range on CT values at 4 years. The tibial upper limits for the two older groups sit only a few degrees above the published CT means, so increased external torsion will be reported in a sizeable share of normal patients. Acetabular version is not classified under 10 years. Total leg rotation is reported as a value only, without a classification.</p>
 
 <h2>Acetabular ranges</h2>
 <p>The skeletally mature range of 10°–25° follows the threshold of less than 10° for acetabular retroversion that reviews attribute to ref 14 (its PubMed record has no abstract to confirm this) and the adult CT values below (ref 13). The range for older children is lower because acetabular version increases until the triradiate cartilage closes (ref 12).</p>
@@ -3597,7 +3626,11 @@ section[hidden]{display:none!important}
 <p>The calculator flags a side-to-side difference of more than 15°. In 105 healthy adults the mean difference between sides was 6.0° ± 4.7° for the femur and 5.7° ± 4.8° for the tibia, and differences of more than 15° are regarded as true deformities (ref 8). An earlier CT study treated more than 9° in the femur and more than 15° in the tibia as abnormal (ref 9). In 355 adults, the 99th percentile of the side-to-side difference was 13° for the femur, 14.3° for the tibia and 15.6° for the whole leg (ref 10).</p>
 <p class="note">These studies are in adults. No side-to-side data for children were found.</p>
 
-<p class="note">All citations were checked against PubMed on 29 November 2026.</p>
+<h2>Clinical thresholds for tibial torsion</h2>
+<p>Thresholds used in patellofemoral surgery are lower than the upper limits of the normal ranges above. They come from patients with symptoms and are used to decide on derotation osteotomy, not to describe healthy people. A systematic review of 15 studies in patellar instability found external tibial torsion of more than 30° on CT to be the most common threshold for surgical correction, with no agreed measurement technique (ref 15). A systematic review of 17 studies of tibial derotation osteotomy found anterior knee pain and patellar instability to be the main indications; the most common clinical cut-off was a thigh–foot angle of more than 30° (ref 16). In a survey of International Patellofemoral Study Group members, 65% agreed on more than 35° as the cut-off for tibial derotation (ref 17). One CT study of anterior knee pain graded external tibial torsion as normal up to 30°, moderate 31°–40° and severe more than 40°, and noted that no universally accepted threshold exists (ref 18).</p>
+<p class="note">Values depend on how the axes are drawn, so a threshold applies only with the method it was set with. These thresholds are given for context and are not used by the calculator.</p>
+
+<p class="note">References 1–14 were checked against PubMed on 29 November 2026, and references 15–18 on 4 December 2026.</p>
 
 <h2>Measurement method</h2>
 <ol>
@@ -3632,16 +3665,25 @@ section[hidden]{display:none!important}
 <li>Stem ES, O'Connor MI, Kransdorf MJ, Crook J. Computed tomography analysis of acetabular anteversion and abduction. <em>Skeletal Radiol</em>. 2006;35(6):385–389. <a href="https://doi.org/10.1007/s00256-006-0086-4">doi:10.1007/s00256-006-0086-4</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/16570170/">PMID 16570170</a>. CT, 100 adults aged 18–88.</li>
 <li>Tönnis D, Heinecke A. Acetabular and femoral anteversion: relationship with osteoarthritis of the hip. <em>J Bone Joint Surg Am</em>. 1999;81(12):1747–1770. <a href="https://doi.org/10.2106/00004623-199912000-00014">doi:10.2106/00004623-199912000-00014</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/10608388/">PMID 10608388</a>.</li>
 </ol>
+<h2>Tibial torsion in patellofemoral disorders</h2>
+<ol start="15">
+<li>Barton KI, Boldt KR, Sogbein OA, Steiner NJ, Moatshe G, Arendt E, Getgood A. Femoral internal torsion greater than twenty-five degrees and/or external tibial torsion greater than thirty degrees as measured by computed tomography are threshold values for axial alignment correction in patellofemoral instability. <em>J ISAKOS</em>. 2024;9(3):386–393. <a href="https://doi.org/10.1016/j.jisako.2024.02.002">doi:10.1016/j.jisako.2024.02.002</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/38365167/">PMID 38365167</a>. Systematic review, 15 studies.</li>
+<li>Solaiman RH, Shih Y, Bakker C, Arendt EA, Tompkins MA. Tibial derotational osteotomy for idiopathic tibial torsion: a systematic review of surgical indications based on clinical presentation and measurement technique. <em>Knee Surg Sports Traumatol Arthrosc</em>. 2024;32(7):1798–1809. <a href="https://doi.org/10.1002/ksa.12231">doi:10.1002/ksa.12231</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/38713870/">PMID 38713870</a>. Systematic review, 17 studies, 351 patients.</li>
+<li>Wierer G, Milinkovic D, Seitlinger G, Liebensteiner M, Post W, Winkler PW. Derotational osteotomy is a relevant procedure in the management of lateral patellar dislocation: an expert survey of the International Patellofemoral Study Group. <em>J Exp Orthop</em>. 2025;12(1):e70116. <a href="https://doi.org/10.1002/jeo2.70116">doi:10.1002/jeo2.70116</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/39949711/">PMID 39949711</a>. Survey, 35 respondents.</li>
+<li>Sanchis-Alfonso V, Ramírez-Fuentes C, Montesinos-Berry E, Doménech-Fernández J. High prevalence of femoral and tibial torsional abnormalities in female patients with anterior knee pain resistant to conservative treatment: a CT-based study. <em>J Exp Orthop</em>. 2025;12(4):e70446. <a href="https://doi.org/10.1002/jeo2.70446">doi:10.1002/jeo2.70446</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/41018947/">PMID 41018947</a>. CT, 73 patients (146 limbs).</li>
+</ol>
 </div></section>
 
 <p style="margin:24px 0 0;padding-top:12px;border-top:0.5px solid var(--border);font-size:12px;line-height:1.6;color:var(--text-secondary)"><strong>Advisory only.</strong> This tool helps with calculation and report wording. It is not a medical device and has not been validated for clinical use. All measurements, classifications and report text must be checked by the reporting clinician, who remains responsible for the final report.</p>
 <p style="margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--text-secondary)"><strong>Age groups.</strong> The ages for skeletal maturity are a convention (14 years in females, 16 in males). Where the appearance of the growth plates on the scan is not consistent with the patient's age group, select the group that corresponds to the imaging appearance.</p>
-<p style="margin:6px 0 0;font-size:12px;color:var(--text-muted)">Version 3.9 · 30 November 2026</p>
+<p style="margin:6px 0 0;font-size:12px;color:var(--text-muted)">Version 4.2 · 4 December 2026</p>
 <script>
 const AGES={'u4':{lab:'under 4 years',lo:0,hi:32,flo:30,fhi:40},'4-9':{lab:'age 4–9 years',lo:15,hi:38,flo:20,fhi:35},'10+':{lab:'females 10–13 years / males 10–15 years',lo:18,hi:40,flo:15,fhi:25,alo:8,ahi:20},'mat':{lab:'females 14+ years / males 16+ years, skeletally mature',lo:18,hi:42,flo:10,fhi:25,alo:10,ahi:25}};
 const lvl=(v,lo,hi,k=10)=>v>hi+2*k?'Severely increased':v>hi+k?'Moderately increased':v>hi?'Mildly increased':v<lo-2*k?'Severely decreased':v<lo-k?'Moderately decreased':v<lo?'Mildly decreased':'Normal';
+const ug=s=>s.replace(/^(Mildly|Moderately|Severely) (increased|decreased)$/i,(m,a,b)=>b.charAt(0).toUpperCase()+b.slice(1));
 const fLab=v=>v<0?`Femoral retroversion: ${-v}°`:`Femoral anteversion: ${v}°`,low=s=>s.charAt(0).toLowerCase()+s.slice(1);
-const V={R:{p:15,d:-6,t:-5,a:30},L:{p:28,d:-10,t:-8,a:44}};let side='R';
+const V={R:{p:15,d:-6,t:-5,a:30},L:{p:28,d:-10,t:-8,a:44}};
+const Q={R:{f:21,t:35},L:{f:38,t:52}},QAV={R:null,L:null};let side='R';
 const K=['p','d','t','a'];
 const $=id=>document.getElementById(id);
 const r1=v=>Math.round(v*10)/10;
@@ -3680,41 +3722,32 @@ $('v').value=av===null?0:Math.round(av);$('v').classList.toggle('unset',av===nul
 if(skip!=='v'){$('vn').value=av===null?'':fmtAV(av);$('ve').textContent=''}
 [['bR','R'],['bL','L']].forEach(([b,x])=>{const on=side===x;$(b).style.background=on?'var(--bg-accent)':'';$(b).style.color=on?'var(--text-accent)':''});
 report();}
-function report(){
-const r=calc(V.R),l=calc(V.L),R=ranges(),asy=+$('asy').value;
-const errs=[];
-if(!R.none&&(!R.fOk||!R.tOk))errs.push('Select an age group to set the femoral and tibial normal ranges.');
-if(AVE.R||AVE.L)errs.push('Enter acetabular version as an angle up to 90°, like 18 ant or 5 retro.');
-const NR='(Reference range not set)',NC='';
-$('err').textContent=errs.join(' ');
-{const c=calc(V[side]),sn=side==='R'?'Right':'Left',fv=c.fv,tv=c.tt;
-const fc=fv>=0&&R.fOk?' · '+lvl(fv,R.flo,R.fhi).toLowerCase():'',tc=tv>=0&&R.tOk?' · '+lvl(tv,R.tlo,R.thi).toLowerCase():'';
-$('rf').innerHTML=`${sn} femoral ${fv<0?'retroversion':'anteversion'}: <b>${Math.abs(fv)}°</b>${fc}`;
-$('rt').innerHTML=`${sn} tibial torsion: <b>${ttT(tv)}</b>${tc}`;}
-const mod=$('mod').value,meth='Murphy';
+function buildReport(I){
+const R=ranges(),asy=+$('asy').value,mod=$('mod').value,meth='Murphy',NR='(Reference range not set)',NC='';
+const fR=I.fvR,fL=I.fvL,tR=I.ttR,tL=I.ttL,AR=I.avR,AL=I.avL,X=I.ax;
 const fRef=R.fOk?`(Reference range${R.ageLab?' for '+R.ageLab:''}: ${R.flo}°–${R.fhi}° anteversion)`:NR;
 const tRef=R.tOk?`(Reference range${R.ageLab?' for '+R.ageLab:''}: ${R.tlo}°–${R.thi}° external)`:NR;
-let t='TECHNIQUE:\n'+(mod==='CT'?'Low-dose CT':'MRI')+' rotational profile. Axial images through the femoral necks, distal femora, proximal tibiae and ankles.\nFemoral anteversion/retroversion: '+meth+' method, femoral neck axis relative to the posterior condylar axis.\nTibial torsion: proximal tibial (posterior condylar) axis relative to the bimalleolar axis.\nTotal leg rotation: bimalleolar axis relative to the femoral neck axis.\nAcetabular version: line joining the anterior and posterior acetabular rims relative to the sagittal plane, at the level of the femoral head centres.\nFemoral and tibial axis angles are measured relative to the horizontal.\n\n';
-t+='MEASUREMENTS:\n1. Femoral Anteversion / Retroversion:\n'+fRef+'\n\n';
-t+='- Right Femur:\n   - Femoral neck axis angle: '+axT(V.R.p)+' (relative to horizontal)\n   - Posterior condylar axis angle: '+axT(V.R.d)+'\n   - Right '+low(fLab(r.fv))+'\n';
-t+='- Left Femur:\n   - Femoral neck axis angle: '+axT(V.L.p)+'\n   - Posterior condylar axis angle: '+axT(V.L.d)+'\n   - Left '+low(fLab(l.fv))+'\n\n';
-t+='2. Tibial Torsion (External / Internal Tibial Torsion):\n'+tRef+'\n\n';
-t+='- Right Tibia:\n   - Proximal tibial axis (posterior condylar axis): '+axT(V.R.t)+'\n   - Distal tibial axis (bimalleolar axis): '+axT(V.R.a)+'\n   - Right tibial torsion: '+ttT(r.tt)+'\n';
-t+='- Left Tibia:\n   - Proximal tibial axis: '+axT(V.L.t)+'\n   - Distal tibial axis: '+axT(V.L.a)+'\n   - Left tibial torsion: '+ttT(l.tt)+'\n\n';
-t+='3. Total Leg Rotation (bimalleolar axis relative to femoral neck axis):\n\n- Right: '+ttT(r.tl)+'\n- Left: '+ttT(l.tl)+'\n\n';
+let t;
+if(X){
+t='TECHNIQUE:\n'+(mod==='CT'?'Low-dose CT':'MRI')+' rotational profile. Axial images through the femoral necks, distal femora, proximal tibiae and ankles.\nFemoral anteversion/retroversion: '+meth+' method, femoral neck axis relative to the posterior condylar axis.\nTibial torsion: proximal tibial (posterior condylar) axis relative to the bimalleolar axis.\nTotal leg rotation: bimalleolar axis relative to the femoral neck axis.\nAcetabular version: line joining the anterior and posterior acetabular rims relative to the sagittal plane, at the level of the femoral head centres.\nFemoral and tibial axis angles are measured relative to the horizontal.\n\n';
+}else{
+t='TECHNIQUE:\n'+(mod==='CT'?'Low-dose CT':'MRI')+' rotational profile.\nFemoral anteversion/retroversion: '+meth+' method, femoral neck axis relative to the posterior condylar axis.\nTibial torsion: proximal tibial (posterior condylar) axis relative to the bimalleolar axis.\nAcetabular version: line joining the anterior and posterior acetabular rims relative to the sagittal plane, at the level of the femoral head centres.\n\n';
+}
+t+='MEASUREMENTS:\n1. Femoral Anteversion / Retroversion:\n'+fRef+'\n- Right: '+fvT(fR)+'\n- Left: '+fvT(fL)+'\n\n2. Tibial Torsion:\n'+tRef+'\n- Right: '+ttT(tR)+'\n- Left: '+ttT(tL)+'\n\n';
+if(X)t+='3. Total Leg Rotation:\n- Right: '+ttT(I.tlR)+'\n- Left: '+ttT(I.tlL)+'\n\n';
 const avT=v=>v===null?'[ ]°':fvT(v);
 const NCa='';
 const aRef=R.aOk?`(Reference range${R.ageLab?' for '+R.ageLab:''}: ${R.alo}°–${R.ahi}° anteversion)`:R.ageSel?'(No acetabular reference range under 10 years: values not classified)':'(Reference range not set)';
-t+='4. Acetabular Version:\n'+aRef+'\n\n- Right: '+avT(AV.R)+'\n- Left: '+avT(AV.L)+'\n\n';
-const anyAV=AV.R!==null||AV.L!==null;
+t+=(X?'4':'3')+'. Acetabular Version:\n'+aRef+'\n- Right: '+avT(AR)+'\n- Left: '+avT(AL)+'\n\n';
+const anyAV=AR!==null||AL!==null;
 const thrOk=$('asy').value!==''&&asy>=0;
 const word=(f,v)=>{const s=f(v),i=s.indexOf(' ');return i<0?'':s.slice(i+1)};
 const pair=(f,a,b)=>{const wa=word(f,a),wb=word(f,b);return wa&&wa===wb?`right ${Math.abs(a)}°, left ${Math.abs(b)}° ${wa}`:`right ${f(a)}, left ${f(b)}`};
-const st=(v,lo,hi,k=10)=>v<0?'neg':lvl(v,lo,hi,k).toLowerCase();
+const st=(v,lo,hi,k=10,g=true)=>v<0?'neg':(g?lvl(v,lo,hi,k):ug(lvl(v,lo,hi,k))).toLowerCase();
 const flag=d=>d>0&&(!thrOk||d>asy);
-const line=(a,b,lo,hi,ok,posN,negN,f,verb,more,moreNeg,k=10,nc=NC,diff=true)=>{const d=r1(Math.abs(a-b));let s;
+const line=(a,b,lo,hi,ok,posN,negN,f,verb,more,moreNeg,k=10,nc=NC,diff=true,g=true)=>{const d=r1(Math.abs(a-b));let s;
 if(!ok)s=nc?`${pair(f,a,b)} (${nc}).`:`${pair(f,a,b)}.`;
-else{const sR=st(a,lo,hi,k),sL=st(b,lo,hi,k),ph=(sd,x,v)=>x==='neg'?`${sd} ${negN} (${-v}°)`:`${sd} ${posN} is ${x} (${v}°)`,nv=(v,full)=>full?f(v):`${v}°`;
+else{const sR=st(a,lo,hi,k,g),sL=st(b,lo,hi,k,g),ph=(sd,x,v)=>x==='neg'?`${sd} ${negN} (${-v}°)`:`${sd} ${posN} is ${x} (${v}°)`,nv=(v,full)=>full?f(v):`${v}°`;
 if(sR==='normal'&&sL==='normal')s=`${posN} is within normal limits on both sides (right ${a}°, left ${b}°).`;
 else if(sR===sL)s=sR==='neg'?`${negN} on both sides (right ${-a}°, left ${-b}°).`:`${posN} is ${sR} on both sides (right ${a}°, left ${b}°).`;
 else if(sR==='normal')s=`${ph('left',sL,b)}. Right is within normal limits (${nv(a,sL==='neg')}).`;
@@ -3724,14 +3757,35 @@ if(diff&&flag(d)){const sameP=a>=0&&b>=0,sameN=a<=0&&b<=0;
 if(!sameP&&!sameN)s+=` The two sides differ by ${d}°.`;
 else{const [h,l]=Math.abs(a)>Math.abs(b)?['right','left']:['left','right'];s+=` The ${h} ${verb} ${d}° more ${sameP?more:moreNeg} than the ${l}.`}}
 return s};
-const dL=r1(Math.abs(r.tl-l.tl));
-const acL=()=>{const a=AV.R,b=AV.L;if(a!==null&&b!==null)return line(a,b,R.alo,R.ahi,R.aOk,'anteversion','retroversion',fvT,'is','anteverted','retroverted',5,NCa,false);
+const acL=()=>{const a=AR,b=AL;if(a!==null&&b!==null)return line(a,b,R.alo,R.ahi,R.aOk,'anteversion','retroversion',fvT,'is','anteverted','retroverted',5,NCa,false);
 const [sd,v,o]=a!==null?['right',a,'Left']:['left',b,'Right'];
 if(!R.aOk)return `${sd} ${fvT(v)}${NCa?' ('+NCa+')':''}. ${o} not measured.`;
 const x=st(v,R.alo,R.ahi,5);
 return (x==='neg'?`${sd} retroversion (${-v}°)`:x==='normal'?`${sd} anteversion is within normal limits (${v}°)`:`${sd} anteversion is ${x} (${v}°)`)+`. ${o} not measured.`};
-t+='ADDITIONAL FINDINGS:\n\n\nCONCLUSION:\n1. Femur: '+line(r.fv,l.fv,R.flo,R.fhi,R.fOk,'anteversion','retroversion',fvT,'is','anteverted','retroverted')+'\n2. Tibia: '+line(r.tt,l.tt,R.tlo,R.thi,R.tOk,'external torsion','internal torsion',ttT,'has','external torsion','internal torsion')+'\n3. Total leg rotation '+(dL===0?'is the same on both sides':dL<=5?'is similar on both sides':`differs by ${dL}° between sides`)+` (${pair(ttT,r.tl,l.tl)}).`+(anyAV?'\n4. Acetabulum: '+acL():'');
-$('rep').value=t;}
+t+='ADDITIONAL FINDINGS:\n\n\nCONCLUSION:\n1. Femur: '+line(fR,fL,R.flo,R.fhi,R.fOk,'anteversion','retroversion',fvT,'is','anteverted','retroverted')+'\n2. Tibia: '+line(tR,tL,R.tlo,R.thi,R.tOk,'external torsion','internal torsion',ttT,'has','external torsion','internal torsion',10,NC,true,false);
+if(X){const dL=r1(Math.abs(I.tlR-I.tlL));t+='\n3. Total leg rotation '+(dL===0?'is the same on both sides':dL<=5?'is similar on both sides':`differs by ${dL}° between sides`)+` (${pair(ttT,I.tlR,I.tlL)}).`}
+if(anyAV)t+='\n'+(X?'4':'3')+'. Acetabulum: '+acL();
+return t;}
+function report(){
+const r=calc(V.R),l=calc(V.L),R=ranges();
+const errs=[];
+if(!R.none&&(!R.fOk||!R.tOk))errs.push('Select an age group to set the femoral and tibial normal ranges.');
+if(AVE.R||AVE.L)errs.push('Enter acetabular version as an angle up to 90°, like 18 ant or 5 retro.');
+$('err').textContent=errs.join(' ');
+{const c=calc(V[side]),sn=side==='R'?'Right':'Left',fv=c.fv,tv=c.tt;
+const fc=fv>=0&&R.fOk?' · '+lvl(fv,R.flo,R.fhi).toLowerCase():'',tc=tv>=0&&R.tOk?' · '+ug(lvl(tv,R.tlo,R.thi)).toLowerCase():'';
+$('rf').innerHTML=`${sn} femoral ${fv<0?'retroversion':'anteversion'}: <b>${Math.abs(fv)}°</b>${fc}`;
+$('rt').innerHTML=`${sn} tibial torsion: <b>${ttT(tv)}</b>${tc}`;}
+$('rep').value=buildReport({ax:V,fvR:r.fv,fvL:l.fv,ttR:r.tt,ttL:l.tt,tlR:r.tl,tlL:l.tl,avR:AV.R,avL:AV.L});
+qreport();}
+function qreport(){
+const R=ranges();
+$('qerr').textContent=(!R.fOk||!R.tOk)?'Select an age group to set the femoral and tibial normal ranges.':'';
+['R','L'].forEach(s=>{const q=Q[s],a=QAV[s];
+$('qf'+s).value=Math.round(q.f);$('qf'+s+'n').value=q.f===0?'0':Math.abs(q.f)+(q.f>0?' ante':' retro');
+$('qt'+s).value=Math.round(q.t);$('qt'+s+'n').value=fmt(q.t);
+$('qa'+s).value=a===null?0:Math.round(a);$('qa'+s).classList.toggle('unset',a===null);$('qa'+s+'n').value=a===null?'':(a===0?'0':Math.abs(a)+(a>0?' ant':' retro'));});
+$('qrep').value=buildReport({fvR:Q.R.f,fvL:Q.L.f,ttR:Q.R.t,ttL:Q.L.t,avR:QAV.R,avL:QAV.L});}
 const HT={};
 const hot=(k,on)=>{$('lv'+k).classList.toggle('hot',on);if(k==='p')$('lvp2').classList.toggle('hot',on)};
 const pulse=k=>{hot(k,true);clearTimeout(HT[k]);HT[k]=setTimeout(()=>{if(document.activeElement!==$(k+'n')&&!HT[k+'down'])hot(k,false)},900)};
@@ -3770,9 +3824,17 @@ const ex=$('exsvg');ex.querySelectorAll('.exg').forEach(g=>g.remove());ex.insert
 const n=v=>v<0?'(−'+(-v)+'°)':v+'°',row=(nm,f,txt)=>`<tr><td>${nm}</td>${['R','L'].map(s=>{const e=EX[s],[x,y,v]=f(e);return `<td>${n(x)} − ${n(y)} = ${txt(v)}</td>`}).join('')}</tr>`;
 $('extab').innerHTML='<tr><th style="width:26%">Result</th><th>Right</th><th>Left</th></tr>'+row('Femoral anteversion',e=>[e.p,e.d,e.p-e.d],fvT)+row('Tibial torsion',e=>[e.a,e.t,e.a-e.t],ttT)+row('Total leg rotation',e=>[e.a,e.p,e.a-e.p],ttT);
 })();
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{['calc','how','ref'].forEach(t=>{const on=b.dataset.t===t;$('pg-'+t).hidden=!on;$('tab-'+t).setAttribute('aria-selected',on?'true':'false')})}));
-const copyRep=m=>async()=>{const ta=$('rep');try{await navigator.clipboard.writeText(ta.value)}catch(e){ta.select();document.execCommand('copy')}$(m).textContent='Copied';setTimeout(()=>$(m).textContent='',1500)};
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{['calc','quick','how','ref'].forEach(t=>{const on=b.dataset.t===t;$('pg-'+t).hidden=!on;$('tab-'+t).setAttribute('aria-selected',on?'true':'false')})}));
+const copyRep=(m,id='rep')=>async()=>{const ta=$(id);try{await navigator.clipboard.writeText(ta.value)}catch(e){ta.select();document.execCommand('copy')}$(m).textContent='Copied';setTimeout(()=>$(m).textContent='',1500)};
 $('cp').onclick=copyRep('cpm');$('cp2').onclick=copyRep('cpm2');
+$('qcp').onclick=copyRep('qcpm','qrep');$('qcp2').onclick=copyRep('qcpm2','qrep');
+['R','L'].forEach(s=>{$('qf'+s).addEventListener('input',e=>{Q[s].f=+e.target.value;qreport()});$('qt'+s).addEventListener('input',e=>{Q[s].t=+e.target.value;qreport()});$('qa'+s).addEventListener('input',e=>{QAV[s]=+e.target.value;qreport()});$('qa'+s+'x').addEventListener('click',()=>{QAV[s]=null;qreport()})});
+$('qmod').addEventListener('change',()=>{$('mod').value=$('qmod').value;report()});
+$('mod').addEventListener('change',()=>{$('qmod').value=$('mod').value});
+$('qage').addEventListener('change',()=>{$('age').value=$('qage').value;$('age').dispatchEvent(new Event('change'))});
+$('age').addEventListener('change',()=>{$('qage').value=$('age').value});
+$('qasy').addEventListener('input',()=>{$('asy').value=$('qasy').value;report()});
+$('asy').addEventListener('input',()=>{$('qasy').value=$('asy').value});
 {const MQ=matchMedia('(max-width:600px)'),lay=()=>{const m=MQ.matches;$('mainsvg').setAttribute('viewBox',m?'0 0 340 340':'0 0 680 340');buildEx(m);
 const row=document.querySelector('.diagrow'),g=$('ctlGrid'),sr=$('sideRow');
 if(m){row.append($('ctlFem'),$('ctlTib'),$('ctlAc'));$('sd').before(sr)}else{g.append($('ctlAc'),$('ctlFem'),$('ctlTib'));g.before(sr)}};MQ.addEventListener('change',lay);lay();}

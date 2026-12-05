@@ -3363,12 +3363,16 @@ body[data-not-sent] > #vis-container ~ #not-sent {
 .fe,.res{margin-left:0}
 #rep,#qrep{height:360px!important}
 .agebox{order:-1;flex-basis:100%!important}
+#qsvg{width:100%!important}
 .doc table{font-size:12px!important}.doc th,.doc td{padding:6px!important}
 }
 .fe{font-size:12px;color:var(--text-danger);min-height:16px;margin-left:128px}
+#qsvg{width:80%}
 .zs{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:middle;margin-right:6px}
 .pn{display:inline-block;width:10px;height:10px;border-radius:50%;box-sizing:border-box;vertical-align:middle;margin-right:6px}
 .sw{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.set .flab{display:block;font-size:12px;color:var(--text-secondary);margin-bottom:4px}
+.asyfix{height:36px;display:flex;align-items:center;font-size:14px;color:var(--text-primary)}
 .set label{display:block;font-size:12px;color:var(--text-secondary);margin-bottom:4px}
 .set input,.set select,.set textarea{width:100%;box-sizing:border-box}
 .set select{-webkit-appearance:none;appearance:none;padding-right:36px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 8%27%3E%3Cpath d=%27M1 1.5l5 5 5-5%27 fill=%27none%27 stroke=%27%23888%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:12px 8px!important;text-overflow:ellipsis;cursor:pointer}
@@ -3407,7 +3411,7 @@ section[hidden]{display:none!important}
 <div class="set" style="display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 4px">
 <div style="flex:0 0 110px"><label for="mod">Modality</label><select id="mod"><option>CT</option><option>MRI</option></select></div>
 <div class="agebox" style="flex:1 1 260px;max-width:440px"><label for="age">Patient age group</label><select id="age"><option value="">Select age group</option><option value="u4">Under 4 years</option><option value="4-9">4–9 years</option><option value="10+">Female 10–13 years / Male 10–15 years</option><option value="mat">Female 14+ years / Male 16+ years (skeletally mature)</option></select></div>
-<div style="flex:0 0 120px"><label for="asy">Asymmetry flag (°)</label><input type="number" id="asy" value="15" min="0"></div>
+<div style="flex:0 1 auto"><span class="flab">Asymmetry flag</span><div class="asyfix">Side-to-side difference of more than 15°</div></div>
 </div>
 <div class="set" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0 4px;max-width:700px">
 <div><label for="flo">Femoral normal (°)</label><div style="display:flex;gap:6px"><input type="number" id="flo" class="ro" readonly tabindex="-1" placeholder="—"><input type="number" id="fhi" class="ro" readonly tabindex="-1" placeholder="—" aria-label="Femoral normal upper limit"></div></div>
@@ -3496,7 +3500,7 @@ section[hidden]{display:none!important}
 <div class="ctl"><label for="a">Bimalleolar axis</label><input type="range" id="a" min="-30" max="70" step="1" style="flex:1"><input type="text" id="an" class="val" readonly tabindex="-1" aria-label="Bimalleolar axis angle"></div><div class="fe" id="ae"></div><div class="res" id="rt" aria-live="polite"></div>
 </div>
 </div>
-<div style="font-size:12px;color:var(--text-muted);margin:12px 0 8px;padding-top:12px;border-top:0.5px solid var(--border)">The age group sets the femoral, tibial and acetabular normal ranges. Femoral values outside the range are graded as mildly (up to 10°), moderately (10°–20°) or severely (more than 20°) increased or decreased. Tibial values outside the range are reported as increased or decreased, without a grade. Acetabular values use 5° steps and are classified from 10 years. Sources are listed under References. Acetabular version is optional: set it with its slider for each side, or clear it with ×.</div>
+<div style="font-size:12px;color:var(--text-muted);margin:12px 0 8px;padding-top:12px;border-top:0.5px solid var(--border)">The age group sets the femoral, tibial and acetabular normal ranges. Femoral values outside the range are graded as mildly (up to 10°), moderately (10°–20°) or severely (more than 20°) increased or decreased. Tibial values outside the range are reported as increased or decreased, without a grade. Acetabular values use 5° steps and are classified from 10 years. A side-to-side difference of more than 15° in femoral version or tibial torsion is flagged in the conclusion. Sources are listed under References. Acetabular version is optional: set it with its slider for each side, or clear it with ×.</div>
 <div class="mobonly" style="align-items:center;gap:10px;margin:0 0 8px"><button id="cp2"><i class="ti ti-copy" aria-hidden="true"></i> Copy report</button><span id="cpm2" style="font-size:13px;color:var(--text-success)"></span></div>
 <textarea id="rep" readonly aria-label="Generated report" style="width:100%;height:640px;font-family:var(--font-mono);font-size:12px;line-height:1.55;box-sizing:border-box"></textarea>
 <div style="display:flex;align-items:center;gap:10px;margin-top:8px"><button id="cp"><i class="ti ti-copy" aria-hidden="true"></i> Copy report</button><span id="cpm" style="font-size:13px;color:var(--text-success)"></span></div>
@@ -3507,15 +3511,15 @@ section[hidden]{display:none!important}
 <div class="set" style="display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 4px">
 <div style="flex:0 0 110px"><label for="qmod">Modality</label><select id="qmod"><option>CT</option><option>MRI</option></select></div>
 <div class="agebox" style="flex:1 1 260px;max-width:440px"><label for="qage">Patient age group</label><select id="qage"><option value="">Select age group</option><option value="u4">Under 4 years</option><option value="4-9">4–9 years</option><option value="10+">Female 10–13 years / Male 10–15 years</option><option value="mat">Female 14+ years / Male 16+ years (skeletally mature)</option></select></div>
-<div style="flex:0 0 120px"><label for="qasy">Asymmetry flag (°)</label><input type="number" id="qasy" value="15" min="0"></div>
+<div style="flex:0 1 auto"><span class="flab">Asymmetry flag</span><div class="asyfix">Side-to-side difference of more than 15°</div></div>
 </div>
 <div id="qerr" style="font-size:13px;color:var(--text-danger);min-height:18px"></div>
-<div style="font-size:12px;color:var(--text-muted);margin:0 0 12px;padding-bottom:12px;border-bottom:0.5px solid var(--border)">Modality, age group and asymmetry flag are shared with the Calculator tab.</div>
-<svg id="qsvg" width="100%" viewBox="0 0 820 370" role="img" style="display:block"><title>Range bars</title><desc>Femoral version, tibial torsion and acetabular version for both sides on one scale from 30° retroversion or internal to 70° anteversion or external. The normal range for the selected age group is shaded green, and values outside it are shaded in steps that match the report grades. R and L markers show each side, and each value is green when within the normal range and coral when outside it.</desc><g id="qg"></g></svg>
+<div style="font-size:12px;color:var(--text-muted);margin:0 0 12px;padding-bottom:12px;border-bottom:0.5px solid var(--border)">Modality and age group are shared with the Calculator tab. A side-to-side difference of more than 15° is flagged in the report.</div>
+<svg id="qsvg" width="100%" viewBox="0 0 820 370" role="img" style="display:block;margin:0 auto"><title>Range bars</title><desc>Femoral version, tibial torsion and acetabular version for both sides on one scale from 30° retroversion or internal to 70° anteversion or external. The normal range for the selected age group is shaded green, and values outside it are shaded in steps that match the report grades. R and L markers show each side, and each value is green when within the normal range and coral when outside it.</desc><g id="qg"></g></svg>
 <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--text-secondary);margin:2px 0 6px;align-items:center">
 <span><i class="zs" style="background:#1D9E75;opacity:.45"></i>Normal range</span><span><i class="zs" style="background:#D85A30;opacity:.25"></i><i class="zs" style="background:#D85A30;opacity:.42;margin-left:-6px"></i><i class="zs" style="background:#D85A30;opacity:.6;margin-left:-6px"></i>Mildly, moderately, severely outside</span><span><i class="pn" style="background:var(--text-primary)"></i>Right</span><span><i class="pn" style="border:1.5px solid var(--text-primary)"></i>Left</span>
 </div>
-<p style="font-size:12px;color:var(--text-muted);margin:0 0 10px">The shading follows the report: femoral version in 10° steps, acetabular version in 5° steps, and tibial torsion as normal or outside normal with one shade. Retroversion and internal torsion are not graded. A difference is shown in red when it is above the asymmetry flag.</p>
+<p style="font-size:12px;color:var(--text-muted);margin:0 0 10px">The shading follows the report: femoral version in 10° steps, acetabular version in 5° steps, and tibial torsion as normal or outside normal with one shade. Retroversion and internal torsion are not graded. A side-to-side difference of more than 15° is shown in red and flagged in the report.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(max(300px,calc(50% - 10px)),1fr));gap:0 20px">
 <div>
 <h3 style="font-size:15px;font-weight:500;margin:6px 0 2px">Right</h3>
@@ -3537,7 +3541,7 @@ section[hidden]{display:none!important}
 </section>
 
 <section id="pg-how" role="tabpanel" aria-labelledby="tab-how" hidden><div class="doc">
-<p class="note">If the axial stack is aligned within one series so that femoral version and tibial torsion can be measured directly, use the <strong>Direct entry</strong> tab. The steps below are for conventional axial images in separate series, where each axis line is measured against the horizontal in the Calculator tab.</p>
+<p class="note">Sections 2–6 are for conventional axial images in separate series, where each axis line is measured against the horizontal in the Calculator tab. If the axes for each level are in the same series, so that femoral version and tibial torsion can be measured directly, use the <strong>Direct entry</strong> tab (section 7).</p>
 <h2>1. Positioning and acquisition</h2>
 <ul>
 <li>Patient supine, legs extended, knees together if possible, feet in neutral and taped so nothing moves between levels.</li>
@@ -3589,10 +3593,21 @@ section[hidden]{display:none!important}
 <p class="note">This is central version, at the level of the femoral head centres. Early acetabular retroversion may only show higher up, near the acetabular roof, so a normal central value does not exclude it.</p>
 <p class="note">If a side is not measured, the report shows a blank to complete in CRIS, and the conclusion leaves the acetabulum out when both boxes are empty.</p>
 
-<h2>7. Check before copying the report</h2>
+<h2>7. Direct entry: axes in the same series</h2>
+<p>Some rotational protocols produce an axial series (image packet) in which the slices for each level are aligned with one another, so the two axis lines of a bone can be drawn on the same image, for example by superimposing the femoral neck slice on the condylar slice in PACS. The angle between the two lines is then measured directly, and nothing needs to be measured against the horizontal. Use the <strong>Direct entry</strong> tab for these studies.</p>
+<ol>
+<li><strong>Femoral version:</strong> superimpose the femoral neck and distal femoral slices. Draw the femoral neck axis (Murphy method, section 2) and the posterior condylar axis, and measure the angle between them. If the neck points forwards (anterior) relative to the condylar axis it is <strong>anteversion</strong>; if it points backwards it is <strong>retroversion</strong>.</li>
+<li><strong>Tibial torsion:</strong> superimpose the proximal tibial and ankle slices. Draw the posterior tibial condylar axis and the bimalleolar axis, and measure the angle between them. If the bimalleolar axis is turned outwards relative to the proximal axis (lateral malleolus further back) it is <strong>external</strong>; if it is turned inwards it is <strong>internal</strong>.</li>
+<li><strong>Acetabular version (optional):</strong> measure it as in section 6.</li>
+<li>In the <strong>Direct entry</strong> tab, select the age group, then set each value with its slider: to the right for anteversion or external, to the left for retroversion or internal. The range bars show both sides against the normal range, and the report updates as you go.</li>
+</ol>
+<p class="note">Because each angle is measured between two lines on the same image, how the leg lay on the table does not affect it. For the same reason, the Direct entry report does not include total leg rotation, which needs every axis measured against one common reference. If it is needed, measure the bimalleolar axis directly against the femoral neck axis and add it under Additional findings.</p>
+
+<h2>8. Check before copying the report</h2>
 <ul>
 <li>The diagram should look like your images: the femoral head medial and anterior in normal anteversion, and the fibula lateral and usually posterior at the ankle.</li>
 <li>If a line points the wrong way in the diagram, its internal/external direction is probably reversed.</li>
+<li>In the Direct entry tab, check that each R and L marker is on the expected side of 0 on the range bars: anteversion and external torsion to the right, retroversion and internal torsion to the left.</li>
 <li>Select the patient's age group so both normal ranges are set, then check the conclusion before copying it into CRIS.</li>
 </ul>
 </div></section>
@@ -3691,6 +3706,7 @@ section[hidden]{display:none!important}
 <p style="margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--text-secondary)"><strong>Age groups.</strong> The ages for skeletal maturity are a convention (14 years in females, 16 in males). Where the appearance of the growth plates on the scan is not consistent with the patient's age group, select the group that corresponds to the imaging appearance.</p>
 <p style="margin:6px 0 0;font-size:12px;color:var(--text-muted)">Version 4.4 · 4 December 2026</p>
 <script>
+const ASY=15;
 const AGES={'u4':{lab:'under 4 years',lo:0,hi:32,flo:30,fhi:40},'4-9':{lab:'age 4–9 years',lo:15,hi:38,flo:20,fhi:35},'10+':{lab:'females 10–13 years / males 10–15 years',lo:18,hi:40,flo:15,fhi:25,alo:8,ahi:20},'mat':{lab:'females 14+ years / males 16+ years, skeletally mature',lo:18,hi:42,flo:10,fhi:25,alo:10,ahi:25}};
 const lvl=(v,lo,hi,k=10)=>v>hi+2*k?'Severely increased':v>hi+k?'Moderately increased':v>hi?'Mildly increased':v<lo-2*k?'Severely decreased':v<lo-k?'Moderately decreased':v<lo?'Mildly decreased':'Normal';
 const ug=s=>s.replace(/^(Mildly|Moderately|Severely) (increased|decreased)$/i,(m,a,b)=>b.charAt(0).toUpperCase()+b.slice(1));
@@ -3736,20 +3752,20 @@ if(skip!=='v'){$('vn').value=av===null?'':fmtAV(av);$('ve').textContent=''}
 [['bR','R'],['bL','L']].forEach(([b,x])=>{const on=side===x;$(b).style.background=on?'var(--bg-accent)':'';$(b).style.color=on?'var(--text-accent)':''});
 report();}
 function buildReport(I){
-const R=ranges(),asy=+$('asy').value,mod=$('mod').value,meth='Murphy',NR='(Reference range not set)',NC='';
+const R=ranges(),asy=ASY,mod=$('mod').value,meth='Murphy',NR='(Reference range not set)',NC='';
 const fR=I.fvR,fL=I.fvL,tR=I.ttR,tL=I.ttL,AR=I.avR,AL=I.avL,X=I.ax;
-const fRef=R.fOk?`(Reference range${R.ageLab?' for '+R.ageLab:''}: ${R.flo}°–${R.fhi}° anteversion)`:NR;
-const tRef=R.tOk?`(Reference range${R.ageLab?' for '+R.ageLab:''}: ${R.tlo}°–${R.thi}° external)`:NR;
+const fRef=R.fOk?`(Reference range${R.ageLab?' for age':''}: ${R.flo}°–${R.fhi}° anteversion)`:NR;
+const tRef=R.tOk?`(Reference range${R.ageLab?' for age':''}: ${R.tlo}°–${R.thi}° external)`:NR;
 let t;
 t='TECHNIQUE:\n'+(mod==='CT'?'Low-dose CT':'MRI')+' rotational profile ('+meth+' method for femoral version; tibial torsion from the posterior tibial condyles to the bimalleolar axis).\n\n';
 t+='MEASUREMENTS:\n1. Femoral Anteversion / Retroversion:\n'+fRef+'\n- Right: '+fvT(fR)+'\n- Left: '+fvT(fL)+'\n\n2. Tibial Torsion:\n'+tRef+'\n- Right: '+ttT(tR)+'\n- Left: '+ttT(tL)+'\n\n';
 if(X)t+='3. Total Leg Rotation:\n- Right: '+ttT(I.tlR)+'\n- Left: '+ttT(I.tlL)+'\n\n';
 const avT=v=>v===null?'[ ]°':fvT(v);
 const NCa='';
-const aRef=R.aOk?`(Reference range${R.ageLab?' for '+R.ageLab:''}: ${R.alo}°–${R.ahi}° anteversion)`:R.ageSel?'':'(Reference range not set)';
+const aRef=R.aOk?`(Reference range${R.ageLab?' for age':''}: ${R.alo}°–${R.ahi}° anteversion)`:R.ageSel?'':'(Reference range not set)';
 t+=(X?'4':'3')+'. Acetabular Version:\n'+(aRef?aRef+'\n':'')+'- Right: '+avT(AR)+'\n- Left: '+avT(AL)+'\n\n';
 const anyAV=AR!==null||AL!==null;
-const thrOk=$('asy').value!==''&&asy>=0;
+const thrOk=true;
 const word=(f,v)=>{const s=f(v),i=s.indexOf(' ');return i<0?'':s.slice(i+1)};
 const pair=(f,a,b)=>{const wa=word(f,a),wb=word(f,b);return wa&&wa===wb?`right ${Math.abs(a)}°, left ${Math.abs(b)}° ${wa}`:`right ${f(a)}, left ${f(b)}`};
 const st=(v,lo,hi,k=10,g=true)=>v<0?'neg':(g?lvl(v,lo,hi,k):ug(lvl(v,lo,hi,k))).toLowerCase();
@@ -3790,7 +3806,7 @@ qreport();}
 const QMQ=matchMedia('(max-width:600px)');
 function qdraw(){
 const mob=QMQ.matches,W=mob?360:820,x0=20,x1=W-20,MIN=-30,MAX=70,X=v=>x0+(Math.max(MIN,Math.min(MAX,v))-MIN)/(MAX-MIN)*(x1-x0),f1=v=>X(v).toFixed(1);
-const G=ranges(),asy=+$('asy').value,thrOk=$('asy').value!==''&&asy>=0,TOP=8,RH=112,C='#D85A30';
+const G=ranges(),asy=ASY,thrOk=true,TOP=8,RH=112,C='#D85A30';
 const rows=[{ti:'Femoral version',r:Q.R.f,l:Q.L.f,ok:G.fOk,lo:G.flo,hi:G.fhi,k:10,g:true,u:['ante','retro'],w:'anteversion',diff:true},
 {ti:'Tibial torsion',r:Q.R.t,l:Q.L.t,ok:G.tOk,lo:G.tlo,hi:G.thi,k:10,g:false,u:['ext','int'],w:'external',diff:true},
 {ti:'Acetabular version',r:QAV.R,l:QAV.L,ok:G.aOk,lo:G.alo,hi:G.ahi,k:5,g:true,u:['ante','retro'],w:'anteversion',diff:false,ac:true}];
@@ -3833,7 +3849,7 @@ window.addEventListener('pointerup',()=>{if(HT[k+'down']){HT[k+'down']=false;pul
 $(k).addEventListener('input',e=>{V[side][k]=+e.target.value;pulse(k);draw()});
 });
 $('age').addEventListener('change',()=>{const a=AGES[$('age').value],ok=a&&!a.none;$('tlo').value=ok?a.lo:'';$('thi').value=ok?a.hi:'';$('flo').value=ok?a.flo:'';$('fhi').value=ok?a.fhi:'';$('alo').value=a&&a.alo!==undefined?a.alo:'';$('ahi').value=a&&a.ahi!==undefined?a.ahi:'';report()});
-['mod','flo','fhi','tlo','thi','asy'].forEach(k=>$(k).addEventListener('input',report));
+['mod','flo','fhi','tlo','thi'].forEach(k=>$(k).addEventListener('input',report));
 $('bR').onclick=()=>{side='R';draw()};$('bL').onclick=()=>{side='L';draw()};
 const AV={R:null,L:null},AVE={R:false,L:false};
 const fmtAV=v=>v===0?'0':Math.abs(v)+(v>0?' ant':' retro');
@@ -3871,8 +3887,6 @@ $('qmod').addEventListener('change',()=>{$('mod').value=$('qmod').value;report()
 $('mod').addEventListener('change',()=>{$('qmod').value=$('mod').value});
 $('qage').addEventListener('change',()=>{$('age').value=$('qage').value;$('age').dispatchEvent(new Event('change'))});
 $('age').addEventListener('change',()=>{$('qage').value=$('age').value});
-$('qasy').addEventListener('input',()=>{$('asy').value=$('qasy').value;report()});
-$('asy').addEventListener('input',()=>{$('qasy').value=$('asy').value});
 {const MQ=matchMedia('(max-width:600px)'),lay=()=>{const m=MQ.matches;$('mainsvg').setAttribute('viewBox',m?'0 0 340 340':'0 0 680 340');buildEx(m);
 const row=document.querySelector('.diagrow'),g=$('ctlGrid'),sr=$('sideRow');
 if(m){row.append($('ctlFem'),$('ctlTib'),$('ctlAc'));$('sd').before(sr)}else{g.append($('ctlAc'),$('ctlFem'),$('ctlTib'));g.before(sr)}};MQ.addEventListener('change',lay);lay();}
